@@ -9,11 +9,19 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fbfaf8;display:grid;place-items:center;min-height:100vh;min-height:100svh}
-nav{width:min(92vw,600px,106svh);display:grid;gap:clamp(7px,1.5svh,14px)}
+nav{container-type:inline-size;width:min(92vw,600px,106svh);display:grid;gap:clamp(7px,1.5svh,14px)}
 a,button{display:block;position:relative;overflow:hidden;isolation:isolate;padding:0;width:100%;aspect-ratio:5.15;border:0;border-radius:clamp(7px,1.2vw,14px);background:var(--tone);opacity:1}
 img{position:absolute;left:50%;top:50%;width:var(--zoom);height:auto;max-width:none;transform-origin:var(--x) var(--y);transform:translate(calc(-1 * var(--x)),calc(-1 * var(--y))) rotate(var(--angle));pointer-events:none}
 a::after,button::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--tone) 0%,transparent 32% 68%,var(--tone) 100%)}
-button:disabled{cursor:default}
+button:disabled{cursor:default;filter:grayscale(1)}
+nav span{position:absolute;inset:0;z-index:1;display:flex;align-items:center;padding-left:4%;color:#fff;-webkit-text-fill-color:#fff;font:900 3.95cqw/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.43) 24%,transparent 47%);opacity:0;pointer-events:none}
+nav span::before{content:attr(data-name);transform:translateX(-1.5cqw) skewX(-9deg)}
+nav :is(a,button):hover span,a:focus-visible span{opacity:1}
+nav :is(a,button):hover span::before,a:focus-visible span::before{transform:skewX(-9deg)}
+@media(prefers-reduced-motion:no-preference){
+  nav span{transition:opacity .18s ease}
+  nav span::before{transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+}
 a:focus-visible{outline:3px solid var(--tone);outline-offset:3px}
 @media(hover:hover){a:hover{filter:saturate(1.2) brightness(1.05)}}
 @media(prefers-reduced-motion:no-preference){a,a img{transition:filter .2s,scale .25s}a:hover img{transform:translate(calc(-1 * var(--x)),calc(-1 * var(--y))) rotate(var(--angle)) scale(1.055);transition:transform .25s}a:active{scale:.985}}
@@ -21,10 +29,10 @@ a:focus-visible{outline:3px solid var(--tone);outline-offset:3px}
 </head>
 <body>
 <nav>
-<a href="/ceciplayer/" aria-label="Ceciplayer" style="--tone:#10995a;--x:49%;--y:17.49%;--angle:-13deg;--zoom:560%"><img alt="" src="https://hololive.hololivepro.com/wp-content/uploads/2023/07/Cecilia-Immergreen_pr-img_01.webp"></a>
-<a href="/Logigistics/" aria-label="Logigistics" style="--tone:#ff941b;--x:54.65%;--y:20.14%;--angle:13deg;--zoom:503%"><img alt="" src="https://hololive.hololivepro.com/wp-content/uploads/2023/07/Gigi-Murin_pr-img_01.webp"></a>
-<button type="button" disabled aria-label="RaoraLED" style="--tone:#ed709f;--x:49.68%;--y:15.44%;--angle:12deg;--zoom:533%"><img alt="" src="https://hololive.hololivepro.com/wp-content/uploads/2023/07/Raora-Panthera_pr-img_01.webp"></button>
-<button type="button" disabled aria-label="ERBNet" style="--tone:#841c35;--x:50.32%;--y:14.21%;--angle:-4deg;--zoom:525%"><img alt="" src="https://hololive.hololivepro.com/wp-content/uploads/2023/07/Elizabeth-Rose-Bloodflame_pr-img_01.webp"></button>
+<a href="/ceciplayer/" aria-label="Ceciplayer" style="--tone:#10995a;--x:49%;--y:17.49%;--angle:-13deg;--zoom:560%"><img alt="" src="https://hololive.hololivepro.com/wp-content/uploads/2023/07/Cecilia-Immergreen_pr-img_01.webp"><span aria-hidden="true" data-name="CECIPLAYER"></span></a>
+<a href="/Logigistics/" aria-label="Logigistics" style="--tone:#ff941b;--x:54.65%;--y:20.14%;--angle:13deg;--zoom:503%"><img alt="" src="https://hololive.hololivepro.com/wp-content/uploads/2023/07/Gigi-Murin_pr-img_01.webp"><span aria-hidden="true" data-name="LOGIGISTICS"></span></a>
+<button type="button" disabled aria-label="RaoraLED" style="--tone:#ed709f;--x:49.68%;--y:15.44%;--angle:12deg;--zoom:533%"><img alt="" src="https://hololive.hololivepro.com/wp-content/uploads/2023/07/Raora-Panthera_pr-img_01.webp"><span aria-hidden="true" data-name="RAORALED"></span></button>
+<button type="button" disabled aria-label="ERBNet" style="--tone:#841c35;--x:50.32%;--y:14.21%;--angle:-4deg;--zoom:525%"><img alt="" src="https://hololive.hololivepro.com/wp-content/uploads/2023/07/Elizabeth-Rose-Bloodflame_pr-img_01.webp"><span aria-hidden="true" data-name="ERBNET"></span></button>
 </nav>
 </body>
 </html>
