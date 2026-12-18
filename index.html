@@ -2,78 +2,29 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fafaf7">
-<title>Surfinactant · 서비스 메뉴</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%231c2529' d='M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1z'/%3E%3Cpath fill='%2334c997' d='M11 11h8v8h-8z'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title></title>
+<link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fafaf7;color:#1b2228;font:16px/1.4 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:100%;place-items:center;padding:36px 16px}
-main{width:min(100%,540px);min-width:0}
-h1{margin:0 0 32px;display:flex;align-items:center;justify-content:center;gap:.34em;font:bold clamp(30px,7.8vw,42px)/1.1 Arial,sans-serif;letter-spacing:-.06em}
-h1 svg{width:.8em;height:.8em}
-nav{display:grid;gap:12px}
-.item{display:flex;align-items:center;gap:clamp(12px,4vw,24px);width:100%;padding:clamp(17px,4.8vw,24px) clamp(15px,5vw,28px);border:0;border-radius:20px;text-align:left;color:inherit;font:inherit;text-decoration:none}
-.music{background:#c7f5df}
-.stock{background:#d8e4ff}
-.art{width:clamp(46px,13vw,68px);flex:none;shape-rendering:crispEdges}
-strong{display:block;font:bold clamp(21px,5.7vw,28px)/1.15 Arial,sans-serif;letter-spacing:-.044em}
-small{display:block;margin-top:5px;font-size:clamp(12px,3.3vw,14px);letter-spacing:-.03em;color:#394854}
-.arrow{width:26px;margin-left:auto;flex:none}
-button:disabled{background:#efefec;color:#686c70;opacity:1;-webkit-text-fill-color:currentColor}
-button small{color:#686c70}
-button .art{opacity:.65}
-.status{margin-left:auto;white-space:nowrap;font-size:12px;font-weight:600;letter-spacing:-.03em;border:1px solid #c9cac6;padding:4px 9px;border-radius:20px;color:#626568}
-a:focus-visible{outline:3px solid #255bda;outline-offset:3px}
-@media(hover:hover){a:hover{filter:saturate(1.4)}a:hover .arrow{transform:translateX(4px)}}
-@media(prefers-reduced-motion:no-preference){a,.arrow{transition:transform .18s,filter .18s}a:active{transform:scale(.985)}}
-@media(max-width:350px){.item{padding:16px 11px;gap:9px}.status{padding:3px 6px}strong{font-size:19px}}
-@media(max-height:620px){body{padding-block:18px}h1{margin-bottom:18px}.item{padding-block:13px}.art{max-width:50px}nav{gap:9px}}
+body{margin:0;background:#fbfaf8;display:grid;place-items:center;min-height:100vh;min-height:100svh}
+nav{width:min(92vw,600px,106svh);display:grid;gap:clamp(7px,1.5svh,14px)}
+a,button{display:block;position:relative;overflow:hidden;isolation:isolate;padding:0;width:100%;aspect-ratio:5.15;border:0;border-radius:clamp(7px,1.2vw,14px);background:var(--tone);opacity:1}
+img{position:absolute;left:50%;top:50%;width:var(--zoom);height:auto;max-width:none;transform-origin:var(--x) var(--y);transform:translate(calc(-1 * var(--x)),calc(-1 * var(--y))) rotate(var(--angle));pointer-events:none}
+a::after,button::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--tone) 0%,transparent 32% 68%,var(--tone) 100%)}
+button:disabled{cursor:default}
+a:focus-visible{outline:3px solid var(--tone);outline-offset:3px}
+@media(hover:hover){a:hover{filter:saturate(1.2) brightness(1.05)}}
+@media(prefers-reduced-motion:no-preference){a,a img{transition:filter .2s,scale .25s}a:hover img{transform:translate(calc(-1 * var(--x)),calc(-1 * var(--y))) rotate(var(--angle)) scale(1.055);transition:transform .25s}a:active{scale:.985}}
 </style>
 </head>
 <body>
-<main>
-<h1><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1z"/><path fill="#32c393" d="M11 11h8v8h-8z"/></svg>Surfinactant</h1>
-<nav aria-label="서비스 선택">
-<a class="item music" href="/ceciplayer/">
-<svg class="art" aria-hidden="true" viewBox="0 0 32 32">
-<path fill="#1c3031" d="M4 5h24v2h2v18h-2v2h-3v2h-4v-2H11v2H7v-2H4v-2H2V7h2z"/>
-<path fill="#47bd90" d="M4 7h24v18H4z"/><path fill="#8cf7bd" d="M4 7h24v2H4zM4 9h2v14H4z"/>
-<path fill="#163b37" d="M6 10h16v13H6zM24 11h2v3h-2zM24 18h2v1h-2zM24 21h2v1h-2z"/>
-<path fill="#28564c" d="M7 11h14v11H7z"/><path fill="#fffaca" d="M12 13h2v1h2v1h2v3h-2v1h-2v1h-2zM24 10h2v2h-2z"/>
-</svg>
-<span><strong>Ceciplayer</strong><small>노래 신청</small></span>
-<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
-</a>
-<a class="item stock" href="/Logigistics/">
-<svg class="art" aria-hidden="true" viewBox="0 0 32 32">
-<path fill="#202942" d="M4 5h24v2h2v20H2V7h2z"/>
-<path fill="#6388ed" d="M4 7h24v7H4zM4 16h24v9H4z"/>
-<path fill="#a7caff" d="M4 7h24v2H4zM4 9h2v5H4zM4 16h2v7H4z"/>
-<path fill="#405fb6" d="M26 9h2v5h-2zM26 16h2v9H4v-2h22zM8 10h1v4H8zM8 16h1v7H8zM23 10h1v4h-1zM23 16h1v7h-1z"/>
-<path fill="#202942" d="M12 12h8v8h-8z"/><path fill="#ffd563" d="M14 13h4v5h-4z"/><path fill="#fff6cd" d="M14 13h4v2h-4z"/>
-</svg>
-<span><strong>Logigistics</strong><small>창고 재고 조회 · 주문</small></span>
-<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
-</a>
-<button class="item" type="button" disabled>
-<svg class="art" aria-hidden="true" viewBox="0 0 32 32">
-<path fill="#41414b" d="M2 6h28v18H2zM6 24h3v4H6zM23 24h3v4h-3z"/>
-<path fill="#64606c" d="M4 8h24v14H4z"/>
-<path fill="#ffb1cf" d="M6 12h2v2H6zM9 12h2v2H9zM6 15h2v2H6zM9 15h2v2H9zM12 15h2v2h-2zM15 15h2v2h-2zM18 15h2v2h-2zM21 12h2v2h-2zM24 12h2v2h-2zM21 15h2v2h-2zM24 15h2v2h-2zM9 18h2v2H9zM21 18h2v2h-2zM6 9h2v2H6zM24 9h2v2h-2z"/>
-</svg>
-<span><strong>RaoraLED</strong><small>전광판 관리</small></span><span class="status">준비 중</span>
-</button>
-<button class="item" type="button" disabled>
-<svg class="art" aria-hidden="true" viewBox="0 0 32 32">
-<path fill="#47444a" d="M5 4h22v20H5zM15 24h2v2h7v2H8v-2h7z"/>
-<path fill="#eba28e" d="M7 6h18v7H7zM7 15h18v7H7z"/>
-<path fill="#ffd6bd" d="M7 6h18v2H7zM7 15h18v2H7z"/>
-<path fill="#47444a" d="M9 9h8v2H9zM9 18h8v2H9z"/><path fill="#fffbd0" d="M21 9h2v2h-2zM21 18h2v2h-2z"/>
-</svg>
-<span><strong>ERBNet</strong><small>인트라넷</small></span><span class="status">준비 중</span>
-</button>
+<nav>
+<a href="/ceciplayer/" aria-label="Ceciplayer" style="--tone:#10995a;--x:49%;--y:17.49%;--angle:-13deg;--zoom:560%"><img alt="" src="https://hololive.hololivepro.com/wp-content/uploads/2023/07/Cecilia-Immergreen_pr-img_01.webp"></a>
+<a href="/Logigistics/" aria-label="Logigistics" style="--tone:#ff941b;--x:54.65%;--y:20.14%;--angle:13deg;--zoom:503%"><img alt="" src="https://hololive.hololivepro.com/wp-content/uploads/2023/07/Gigi-Murin_pr-img_01.webp"></a>
+<button type="button" disabled aria-label="RaoraLED" style="--tone:#ed709f;--x:49.68%;--y:15.44%;--angle:12deg;--zoom:533%"><img alt="" src="https://hololive.hololivepro.com/wp-content/uploads/2023/07/Raora-Panthera_pr-img_01.webp"></button>
+<button type="button" disabled aria-label="ERBNet" style="--tone:#841c35;--x:50.32%;--y:14.21%;--angle:-4deg;--zoom:525%"><img alt="" src="https://hololive.hololivepro.com/wp-content/uploads/2023/07/Elizabeth-Rose-Bloodflame_pr-img_01.webp"></button>
 </nav>
-</main>
 </body>
 </html>
